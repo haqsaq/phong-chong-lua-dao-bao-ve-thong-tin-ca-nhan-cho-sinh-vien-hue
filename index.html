@@ -1381,9 +1381,9 @@
                 <div class="space-y-4">
                     <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">${v.tag}</span>
                     <h3 class="text-xl font-extrabold text-white">${v.title}</h3>
-                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-ocean-950 border border-sky-400/30">
-                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.youtubeId}" title="${v.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </div>
+<div class="aspect-video w-full rounded-2xl overflow-hidden bg-ocean-950 border border-sky-400/30">
+    <video class="w-full h-full" src="${v.videoSrc}" controls autoplay playsinline></video>
+</div>
                     <div class="bg-ocean-950/80 p-4 rounded-2xl border border-sky-400/20 space-y-2">
                         <div class="text-xs font-bold text-sky-300 uppercase">Diễn biến kịch bản lừa đảo:</div>
                         <ul class="text-xs text-slate-200 space-y-1.5">
