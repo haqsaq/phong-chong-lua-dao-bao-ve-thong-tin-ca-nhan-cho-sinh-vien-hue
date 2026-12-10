@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUE-SHIELD AI | Hệ thống Phòng - Chống Lừa đảo & An toàn số Sinh viên Đại học Huế</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Cấu hình Tailwind tùy chỉnh -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        ocean: {
+                            950: '#030b1c', // Nền xanh biển rất đậm
+                            900: '#061533', // Nền chính
+                            800: '#0b224f', // Nền card
+                            700: '#123473', // Viền / hover
+                            500: '#1d63dc', // Xanh Đại học Huế
+                            400: '#38bdf8', // Xanh cyan điểm nhấn
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền xanh biển đậm kết hợp lưới công nghệ (Cyber Grid) */
+        body {
+            background-color: #040e24;
+            color: #ffffff;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(29, 99, 220, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.15) 0%, transparent 45%),
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            background-attachment: fixed;
+        }
+
+        /* Hiệu ứng kính mờ (Glassmorphism) */
+        .glass-card {
+            background: rgba(11, 34, 79, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(2, 8, 23, 0.45);
+        }
+
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 12px 40px -5px rgba(29, 99, 220, 0.35);
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040e24;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #123473;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Hiệu ứng dấu chấm đang gõ của Chatbot */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-400 selection:text-ocean-950">
+
+    <!-- =====================================================================
+         THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR)
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 bg-ocean-950/85 backdrop-blur-xl border-b border-sky-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/30 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white to-sky-300 bg-clip-text text-transparent">HUE-SHIELD AI</span>
+                        <span class="block text-[11px] text-sky-300/80 font-medium -mt-1">An toàn số Sinh viên ĐH Huế</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop (8 phân mục) -->
+                <nav class="hidden xl:flex items-center gap-1 text-sm font-medium">
+                    <a href="#home" class="nav-link px-3 py-2 rounded-lg text-sky-300 bg-sky-400/10 transition">1. Chatbot AI</a>
+                    <a href="#handbook" class="nav-link px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">2. Cẩm nang</a>
+                    <a href="#videos" class="nav-link px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">3. Video</a>
+                    <a href="#quiz" class="nav-link px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">4. Trắc nghiệm</a>
+                    <a href="#password-tool" class="nav-link px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">5. Kiểm tra MK</a>
+                    <a href="#victim-guide" class="nav-link px-3 py-2 rounded-lg text-amber-300 hover:bg-amber-500/15 transition">6. Xử lý sự cố</a>
+                    <a href="#emergency" class="nav-link px-3 py-2 rounded-lg text-rose-300 hover:bg-rose-500/15 transition">7. Khẩn cấp</a>
+                    <a href="#seasonal" class="nav-link px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition">8. Cảnh báo mùa</a>
+                </nav>
+
+                <!-- Nút SOS nhanh & Mobile Toggle -->
+                <div class="flex items-center gap-2">
+                    <a href="#emergency" class="bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-lg shadow-rose-600/30 flex items-center gap-2 animate-pulse">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>SOS Khẩn cấp</span>
+                    </a>
+                    <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg bg-white/10 text-white hover:bg-white/20">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-ocean-950/95 border-b border-sky-400/20 px-4 pt-2 pb-4 space-y-1">
+            <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">1. Trang chủ & Chatbot AI</a>
+            <a href="#handbook" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">2. Cẩm nang an toàn số</a>
+            <a href="#videos" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">3. Video minh họa tình huống</a>
+            <a href="#quiz" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">4. Câu hỏi test kiến thức</a>
+            <a href="#password-tool" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">5. Kiểm tra độ mạnh mật khẩu</a>
+            <a href="#victim-guide" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-amber-300 hover:bg-amber-500/10">6. Cần làm gì khi là nạn nhân?</a>
+            <a href="#emergency" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-rose-300 hover:bg-rose-500/10">7. Liên hệ hỗ trợ khẩn cấp</a>
+            <a href="#seasonal" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">8. Cổng thông tin & Cảnh báo mùa</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 py-10">
+
+        <!-- =====================================================================
+             MỤC 1: TRANG CHỦ & KẾT NỐI CHATBOT AI (HERO SECTION)
+        ====================================================================== -->
+        <section id="home" class="scroll-mt-24 pt-2">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Cột trái: Giới thiệu sứ mệnh -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Lá chắn số dành riêng cho Sinh viên Đại học Huế</span>
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+                        Chủ động nhận diện <br>
+                        <span class="bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-400 bg-clip-text text-transparent">
+                            Lừa đảo Không gian mạng
+                        </span>
+                    </h1>
+                    
+                    <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+                        Hệ thống trợ lý AI thông minh giúp sinh viên các trường thành viên Đại học Huế (HUSC, HUAF, HUMP, HUCE, HUEIC...) kiểm tra tin nhắn nghi ngờ, bảo vệ dữ liệu CCCD/tài khoản ngân hàng và xử lý khẩn cấp 24/7.
+                    </p>
+
+                    <!-- Thống kê nhanh -->
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <div class="glass-card p-3.5 rounded-2xl text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-sky-300">3 Bước</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Chậm lại - Kiểm tra - Dừng</div>
+                        </div>
+                        <div class="glass-card p-3.5 rounded-2xl text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">24/7</div>
+                            <div class="text-xs text-slate-300 mt-0.5">AI Phân tích kịch bản</div>
+                        </div>
+                        <div class="glass-card p-3.5 rounded-2xl text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-amber-400">12 Chuyên đề</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Cẩm nang thực chiến</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#victim-guide" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-ocean-950 font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/25">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Tôi nghi mình vừa bị lừa!</span>
+                        </a>
+                        <a href="#quiz" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-award text-sky-300"></i>
+                            <span>Test kỹ năng nhận chứng nhận</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Khung Chatbot AI trực tiếp -->
+                <div class="lg:col-span-6">
+                    <div class="glass-card rounded-3xl overflow-hidden border border-sky-400/35 shadow-2xl shadow-blue-950/80">
+                        <!-- Header Chatbot -->
+                        <div class="bg-gradient-to-r from-blue-700/80 to-ocean-800/90 px-5 py-4 border-b border-sky-400/20 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="relative">
+                                    <div class="w-10 h-10 rounded-full bg-sky-400/20 border border-sky-300 flex items-center justify-center">
+                                        <i class="fa-solid fa-robot text-sky-300 text-lg"></i>
+                                    </div>
+                                    <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-ocean-900"></span>
+                                </div>
+                                <div>
+                                    <h2 class="font-bold text-white text-sm sm:text-base">Trợ lý AI Cảnh báo Lừa đảo</h2>
+                                    <p class="text-xs text-sky-200">Sẵn sàng phân tích tin nhắn, link lạ & tình huống</p>
+                                </div>
+                            </div>
+                            <button onclick="resetChat()" title="Làm mới cuộc trò chuyện" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sky-200 transition">
+                                <i class="fa-solid fa-rotate-right"></i> Mới
+                            </button>
+                        </div>
+
+                        <!-- Khung hiển thị tin nhắn -->
+                        <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 bg-ocean-950/40">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-shield-virus text-sky-300 text-xs"></i>
+                                </div>
+                                <div class="bg-ocean-800/90 border border-sky-400/20 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-100 max-w-[85%] leading-relaxed">
+                                    Chào bạn sinh viên Đại học Huế! 👋 Mình là <b>HUE-SHIELD AI</b>. Bạn hãy dán nội dung tin nhắn/đường link nghi ngờ vào đây hoặc chọn nhanh một tình huống bên dưới để mình kiểm tra giúp nhé!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Câu hỏi gợi ý nhanh -->
+                        <div class="px-4 py-2.5 bg-ocean-900/60 border-t border-sky-400/15">
+                            <p class="text-[11px] text-sky-300/80 mb-2 font-medium">Gợi ý hỏi nhanh:</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="sendQuickPrompt('Kiểm tra tin nhắn nghi ngờ lừa đảo: Bạn trúng thưởng 50 triệu, bấm link nhận quà và đóng phí 500k')" class="text-xs bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 px-3 py-1.5 rounded-full transition text-left">
+                                    🔍 Kiểm tra tin nhắn nghi ngờ
+                                </button>
+                                <button onclick="sendQuickPrompt('Cách nhận diện cuộc gọi giả danh công an, viện kiểm sát?')" class="text-xs bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 px-3 py-1.5 rounded-full transition text-left">
+                                    👮 Cuộc gọi giả danh công an
+                                </button>
+                                <button onclick="sendQuickPrompt('Lộ thông tin CCCD và tài khoản ngân hàng phải làm sao?')" class="text-xs bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 px-3 py-1.5 rounded-full transition text-left">
+                                    🪪 Lộ thông tin CCCD phải làm sao?
+                                </button>
+                                <button onclick="sendQuickPrompt('Việc nhẹ lương cao tuyển cộng tác viên chốt đơn online có lừa đảo không?')" class="text-xs bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 px-3 py-1.5 rounded-full transition text-left">
+                                    💼 Bẫy việc nhẹ lương cao
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Ô nhập liệu Chatbot -->
+                        <form id="chat-form" class="p-3 bg-ocean-950/70 border-t border-sky-400/20 flex gap-2">
+                            <input type="text" id="chat-input" placeholder="Nhập tình huống hoặc dán tin nhắn đáng ngờ..." 
+                                class="flex-1 bg-ocean-800/80 border border-sky-400/25 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold text-sm transition flex items-center gap-1.5 shrink-0">
+                                <span>Gửi</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MỤC 2: CẨM NANG AN TOÀN SỐ (12 CHUYÊN ĐỀ CHUYÊN SÂU + TÌM KIẾM)
+        ====================================================================== -->
+        <section id="handbook" class="scroll-mt-24 space-y-8">
+            <div class="space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-sky-400 font-bold text-xs uppercase tracking-wider">Kho tri thức phòng vệ toàn diện</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">2. Cẩm nang An toàn số Sinh viên</h2>
+                        <p class="text-slate-300 text-sm mt-1">
+                            Tổng hợp 12 chuyên đề thực chiến từ Cẩm nang An toàn trực tuyến (Cục An toàn thông tin & Google). Bấm vào từng thẻ để đọc hướng dẫn chi tiết.
+                        </p>
+                    </div>
+
+                    <!-- Thanh tìm kiếm nhanh trong Cẩm nang -->
+                    <div class="relative w-full lg:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-400 text-xs"></i>
+                        <input type="text" id="handbook-search" oninput="handleHandbookSearch()" placeholder="Tìm kiếm (VD: Deepfake, OTP, Shipper, Wi-Fi...)" 
+                            class="w-full bg-ocean-950/75 border border-sky-400/30 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                    </div>
+                </div>
+
+                <!-- Bộ lọc chủ đề kèm bộ đếm số lượng -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex flex-wrap gap-2" id="handbook-filters">
+                        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-sky-500 text-white transition">
+                            Tất cả (12)
+                        </button>
+                        <button data-filter="finance" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 transition">
+                            Lừa đảo tài chính (3)
+                        </button>
+                        <button data-filter="social" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 transition">
+                            Bảo mật MXH (3)
+                        </button>
+                        <button data-filter="shopping" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 transition">
+                            Mua sắm online (3)
+                        </button>
+                        <button data-filter="privacy" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 transition">
+                            Dữ liệu CCCD & Thiết bị (3)
+                        </button>
+                    </div>
+                    <span id="handbook-count-label" class="text-xs text-sky-300/80 font-medium">Đang hiển thị 12 chuyên đề</span>
+                </div>
+            </div>
+
+            <!-- Lưới thẻ bài viết -->
+            <div id="handbook-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Nội dung được render bằng JavaScript -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MỤC 3: BỘ VIDEO MINH HỌA TÌNH HUỐNG
+        ====================================================================== -->
+        <section id="videos" class="scroll-mt-24 space-y-8">
+            <div>
+                <span class="text-sky-400 font-bold text-xs uppercase tracking-wider">Trực quan & Thực tế</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">3. Bộ Video Minh Họa Tình Huống</h2>
+                <p class="text-slate-300 text-sm mt-1">Mô phỏng các kịch bản lừa đảo nhắm vào sinh viên và bài học cảnh giác rút ra.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="video-grid">
+                <!-- Render bằng JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MỤC 4: CÂU HỎI TEST KIẾN THỨC (CHUYỂN TỪNG CÂU HỎI MỘT + CHỨNG NHẬN)
+        ====================================================================== -->
+        <section id="quiz" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-sky-400 font-bold text-xs uppercase tracking-wider">Thử thách phản xạ số</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">4. Trắc Nghiệm Tình Huống An Toàn Số</h2>
+                    <p class="text-slate-300 text-sm mt-1">Trả lời từng câu hỏi tình huống thực tế. Đạt từ <b>80% (10/12 câu)</b> trở lên để nhận Chứng nhận Kỹ năng An toàn số!</p>
+                </div>
+                <div class="glass-card px-4 py-2.5 rounded-xl flex items-center gap-3">
+                    <i class="fa-solid fa-trophy text-amber-400 text-lg"></i>
+                    <div class="text-xs">
+                        <span class="text-slate-300">Điểm hiện tại:</span>
+                        <span id="quiz-score-badge" class="font-bold text-emerald-400 ml-1">0 / 12</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto">
+                <!-- Nhập tên sinh viên & Nút làm lại -->
+                <div class="mb-6 pb-6 border-b border-sky-400/20 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                    <div class="w-full sm:w-96">
+                        <label for="student-name" class="block text-xs font-semibold text-sky-300 mb-1.5">Họ và tên sinh viên (in lên Chứng nhận):</label>
+                        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn An - ĐH Khoa học Huế" 
+                            class="w-full bg-ocean-950/70 border border-sky-400/30 rounded-xl px-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                    </div>
+                    <button onclick="resetQuiz()" class="text-xs px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 transition shrink-0">
+                        <i class="fa-solid fa-arrows-rotate mr-1"></i> Bắt đầu lại từ câu 1
+                    </button>
+                </div>
+
+                <!-- Thanh tiến trình câu hỏi -->
+                <div id="quiz-progress-wrapper" class="mb-6 space-y-2">
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                        <span id="quiz-step-label" class="text-sky-300">Câu hỏi 1 / 12</span>
+                        <span id="quiz-percent-label" class="text-slate-300">Hoàn thành: 0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-ocean-950 rounded-full overflow-hidden p-0.5 border border-white/10">
+                        <div id="quiz-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full transition-all duration-500"></div>
+                    </div>
+                    <!-- Các chấm điều hướng nhanh câu hỏi -->
+                    <div id="quiz-dots" class="flex flex-wrap gap-1.5 pt-2"></div>
+                </div>
+
+                <!-- Khung hiển thị TỪNG CÂU HỎI MỘT -->
+                <div id="quiz-single-card" class="min-h-[280px]">
+                    <!-- Render từng câu bằng JS -->
+                </div>
+
+                <!-- Màn hình Tổng kết & Chứng nhận điện tử (hiện khi xong câu 12) -->
+                <div id="quiz-result-box" class="hidden space-y-6 animate-fade-in">
+                    <!-- Render kết quả + chứng nhận -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MỤC 5: CÔNG CỤ KIỂM TRA ĐỘ MẠNH MẬT KHẨU (CLIENT-SIDE 100%)
+        ====================================================================== -->
+        <section id="password-tool" class="scroll-mt-24 space-y-8">
+            <div>
+                <span class="text-sky-400 font-bold text-xs uppercase tracking-wider">Bảo vệ tài khoản cá nhân</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">5. Công Cụ Kiểm Tra Độ Mạnh Mật Khẩu</h2>
+                <p class="text-slate-300 text-sm mt-1">
+                    <i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Cam kết chạy 100% cục bộ trên trình duyệt của bạn, tuyệt đối không gửi hay lưu trữ mật khẩu lên máy chủ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-sky-200 mb-2">Nhập mật khẩu thử nghiệm để phân tích:</label>
+                        <div class="relative">
+                            <input type="password" id="pwd-input" oninput="analyzePassword()" placeholder="Ví dụ: 5Aetmcxt# hoặc HueUni@2026..." 
+                                class="w-full bg-ocean-950/80 border border-sky-400/35 rounded-2xl pl-4 pr-12 py-3.5 text-base font-mono text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white">
+                                <i id="pwd-eye-icon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thanh đo mức độ -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span class="text-slate-300">Đánh giá độ mạnh:</span>
+                            <span id="pwd-strength-label" class="text-slate-400">Chưa nhập mật khẩu</span>
+                        </div>
+                        <div class="w-full h-3 bg-ocean-950 rounded-full overflow-hidden p-0.5 border border-white/10">
+                            <div id="pwd-strength-bar" class="h-full w-0 rounded-full transition-all duration-300 bg-slate-500"></div>
+                        </div>
+                    </div>
+
+                    <!-- Thời gian bẻ khóa ước tính -->
+                    <div class="bg-ocean-950/60 border border-sky-400/20 rounded-2xl p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 flex items-center justify-center text-sky-300">
+                                <i class="fa-solid fa-stopwatch text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-300">Thời gian hacker ước tính để bẻ khóa (Brute-force):</div>
+                                <div id="pwd-crack-time" class="text-lg font-extrabold text-sky-300 font-mono mt-0.5">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Checklist tiêu chí -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div id="crit-length" class="flex items-center gap-2 text-slate-400">
+                            <i class="fa-regular fa-circle"></i> <span>Tối thiểu 8 ký tự (khuyến nghị ≥ 12)</span>
+                        </div>
+                        <div id="crit-upper" class="flex items-center gap-2 text-slate-400">
+                            <i class="fa-regular fa-circle"></i> <span>Có chữ cái in hoa (A-Z)</span>
+                        </div>
+                        <div id="crit-lower" class="flex items-center gap-2 text-slate-400">
+                            <i class="fa-regular fa-circle"></i> <span>Có chữ cái thường (a-z)</span>
+                        </div>
+                        <div id="crit-number" class="flex items-center gap-2 text-slate-400">
+                            <i class="fa-regular fa-circle"></i> <span>Có chữ số (0-9)</span>
+                        </div>
+                        <div id="crit-special" class="flex items-center gap-2 text-slate-400 sm:col-span-2">
+                            <i class="fa-regular fa-circle"></i> <span>Có ký tự đặc biệt (@, #, $, !, %, &...)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mẹo tạo mật khẩu từ Cẩm nang An toàn trực tuyến -->
+                <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-ocean-800/70 to-blue-900/40">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-semibold">
+                            <i class="fa-solid fa-lightbulb"></i> Mẹo từ Cẩm nang An toàn trực tuyến
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Cách đặt mật khẩu "Dễ nhớ nhưng Khó đoán"</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            Thay vì dùng ngày sinh (`10102004`) hay tên trường (`DaihocHue123`), hãy lấy chữ cái đầu của một câu hát hoặc câu nói yêu thích kết hợp số và ký tự đặc biệt:
+                        </p>
+                        <div class="bg-ocean-950/80 border border-sky-400/25 rounded-2xl p-4 font-mono text-xs space-y-2">
+                            <div class="text-slate-300">"5 Anh em trên một chiếc xe tăng"</div>
+                            <div class="text-sky-400">↓ Lấy chữ cái đầu + ký tự đặc biệt</div>
+                            <div class="text-emerald-400 font-bold text-sm">5Aetmcxt#</div>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 text-xs text-sky-200 flex items-center gap-2">
+                        <i class="fa-solid fa-shield-check text-emerald-400 text-base"></i>
+                        <span>Luôn bật <b>Xác thực 2 bước (2FA)</b> cho Email sinh viên, Facebook và tài khoản Ngân hàng!</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MỤC 6: CẦN LÀM GÌ KHI MÌNH LÀ NẠN NHÂN? (TIMELINE GIỜ VÀNG)
+        ====================================================================== -->
+        <section id="victim-guide" class="scroll-mt-24 space-y-8">
+            <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-rose-950/75 via-ocean-900/90 to-amber-950/60 border border-rose-500/40 shadow-2xl">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-bolt"></i> Quy trình "Giờ Vàng" xử lý khẩn cấp
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-3 text-white">6. Cần Làm Gì Khi Nghi Ngờ Hoặc Đã Bị Lừa Đảo?</h2>
+                    <p class="text-slate-200 text-sm mt-2">
+                        Giữ bình tĩnh và thực hiện ngay 4 bước dưới đây trong thời gian sớm nhất để giảm thiểu thiệt hại tài sản và hỗ trợ cơ quan công an truy vết.
+                    </p>
+                </div>
+
+                <!-- Timeline 4 bước -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+                    <!-- Bước 1 -->
+                    <div class="bg-ocean-950/75 border border-rose-400/30 rounded-2xl p-5 relative">
+                        <div class="w-10 h-10 rounded-xl bg-rose-600 text-white font-extrabold flex items-center justify-center mb-4 shadow-lg shadow-rose-600/40">01</div>
+                        <h3 class="font-bold text-base text-rose-300 mb-2">Dừng chuyển tiền & Khóa tài khoản</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            Ngừng ngay mọi giao dịch, chặn liên lạc với đối tượng. Gọi ngay hotline ngân hàng (ở Mục 7) để yêu cầu <b>khóa thẻ/tài khoản khẩn cấp</b>. Nếu đã cài app lạ, hãy ngắt Wi-Fi/4G và tắt nguồn điện thoại ngay.
+                        </p>
+                    </div>
+
+                    <!-- Bước 2 -->
+                    <div class="bg-ocean-950/75 border border-amber-400/30 rounded-2xl p-5 relative">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-ocean-950 font-extrabold flex items-center justify-center mb-4 shadow-lg shadow-amber-500/40">02</div>
+                        <h3 class="font-bold text-base text-amber-300 mb-2">Thu thập & Lưu giữ bằng chứng</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            Chụp ảnh màn hình toàn bộ đoạn chat, số điện thoại gọi đến, đường link trang web giả mạo, sao kê biên lai chuyển khoản, số tài khoản và tên người nhận tiền của kẻ lừa đảo.
+                        </p>
+                    </div>
+
+                    <!-- Bước 3 -->
+                    <div class="bg-ocean-950/75 border border-sky-400/30 rounded-2xl p-5 relative">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center mb-4 shadow-lg shadow-sky-500/40">03</div>
+                        <h3 class="font-bold text-base text-sky-300 mb-2">Cảnh báo bạn bè & Đổi mật khẩu</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            Thông báo ngay cho gia đình, bạn bè cùng lớp/ký túc xá biết để tránh bị kẻ gian mạo danh tài khoản của bạn đi mượn tiền. Đổi mật khẩu tất cả tài khoản quan trọng trên một thiết bị sạch.
+                        </p>
+                    </div>
+
+                    <!-- Bước 4 -->
+                    <div class="bg-ocean-950/75 border border-emerald-400/30 rounded-2xl p-5 relative">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500 text-ocean-950 font-extrabold flex items-center justify-center mb-4 shadow-lg shadow-emerald-500/40">04</div>
+                        <h3 class="font-bold text-base text-emerald-300 mb-2">Trình báo Cơ quan Công an</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            Mang toàn bộ bằng chứng đến <b>Công an phường/xã nơi cư trú</b> (tại TP. Huế) hoặc gọi 113 để làm đơn tố giác. Đồng thời gửi cảnh báo lên cổng <span class="underline text-sky-300">canhbao.khonggianmang.vn</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MỤC 7: LIÊN HỆ HỖ TRỢ KHẨN CẤP (3 KHỐI CHỨC NĂNG BẤM GỌI NGAY)
+        ====================================================================== -->
+        <section id="emergency" class="scroll-mt-24 space-y-8">
+            <div>
+                <span class="text-rose-400 font-bold text-xs uppercase tracking-wider">Kết nối trực tiếp 1 chạm</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">7. Liên Hệ Hỗ Trợ Khẩn Cấp</h2>
+                <p class="text-slate-300 text-sm mt-1">Bấm trực tiếp vào số điện thoại để gọi tổng đài khóa thẻ, khóa SIM hoặc định vị đồn công an gần nhất.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Khối 1: Đồn công an gần nhất & Đường dây nóng -->
+                <div class="glass-card rounded-3xl p-6 border border-rose-400/35 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400 text-2xl">
+                            <i class="fa-solid fa-building-shield"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">1. Đồn Công An Gần Nhất</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Định vị nhanh trụ sở Công an phường/xã gần vị trí trọ hoặc trường học của bạn tại TP. Huế qua Google Maps để trình báo trực tiếp.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <a href="https://www.google.com/maps/search/đồn+công+an+gần+nhất" target="_blank" rel="noopener noreferrer"
+                            class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-rose-600/30 transition">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Tìm Đồn Công An trên Maps</span>
+                        </a>
+                        <a href="tel:113" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-phone text-rose-400"></i>
+                            <span>Gọi khẩn cấp Công an: 113</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Khối 2: Liên hệ Ngân hàng (Có thanh tìm kiếm nhanh) -->
+                <div class="glass-card rounded-3xl p-6 border border-sky-400/30 flex flex-col space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 text-xl shrink-0">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">2. Hotline Khóa Thẻ Ngân Hàng</h3>
+                            <p class="text-xs text-slate-300">Hỗ trợ khóa tài khoản 24/7</p>
+                        </div>
+                    </div>
+
+                    <!-- Ô tìm kiếm ngân hàng -->
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="bank-search" oninput="filterBanks()" placeholder="Tìm tên ngân hàng (VD: Vietcombank, MB...)" 
+                            class="w-full bg-ocean-950/75 border border-sky-400/25 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-sky-400">
+                    </div>
+
+                    <!-- Danh sách ngân hàng -->
+                    <div id="bank-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Khối 3: Liên hệ Nhà mạng chủ SIM -->
+                <div class="glass-card rounded-3xl p-6 border border-emerald-400/30 flex flex-col justify-between space-y-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-xl shrink-0">
+                                <i class="fa-solid fa-sim-card"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">3. Tổng Đài Nhà Mạng SIM</h3>
+                                <p class="text-xs text-slate-300">Khóa SIM khẩn cấp & chặn cuộc gọi rác</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <a href="tel:18008098" class="flex items-center justify-between p-3 rounded-xl bg-ocean-950/65 hover:bg-ocean-800 border border-white/10 transition">
+                                <div>
+                                    <div class="font-bold text-sm text-white">Viettel</div>
+                                    <div class="text-[11px] text-slate-400">Hỗ trợ khách hàng & khóa SIM</div>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs">
+                                    <i class="fa-solid fa-phone mr-1"></i>1800 8098
+                                </span>
+                            </a>
+
+                            <a href="tel:18001091" class="flex items-center justify-between p-3 rounded-xl bg-ocean-950/65 hover:bg-ocean-800 border border-white/10 transition">
+                                <div>
+                                    <div class="font-bold text-sm text-white">VinaPhone (VNPT)</div>
+                                    <div class="text-[11px] text-slate-400">Tổng đài chăm sóc & bảo mật SIM</div>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs">
+                                    <i class="fa-solid fa-phone mr-1"></i>1800 1091
+                                </span>
+                            </a>
+
+                            <a href="tel:18001090" class="flex items-center justify-between p-3 rounded-xl bg-ocean-950/65 hover:bg-ocean-800 border border-white/10 transition">
+                                <div>
+                                    <div class="font-bold text-sm text-white">MobiFone</div>
+                                    <div class="text-[11px] text-slate-400">Hỗ trợ khóa khẩn cấp thuê bao</div>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs">
+                                    <i class="fa-solid fa-phone mr-1"></i>1800 1090
+                                </span>
+                            </a>
+
+                            <a href="tel:0922789789" class="flex items-center justify-between p-3 rounded-xl bg-ocean-950/65 hover:bg-ocean-800 border border-white/10 transition">
+                                <div>
+                                    <div class="font-bold text-sm text-white">Vietnamobile</div>
+                                    <div class="text-[11px] text-slate-400">Tổng đài hỗ trợ 24/7</div>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs">
+                                    <i class="fa-solid fa-phone mr-1"></i>0922 789 789
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-400/20 text-[11px] text-sky-200">
+                        <i class="fa-solid fa-message mr-1 text-sky-400"></i> Phản ánh tin nhắn/cuộc gọi rác miễn phí tới đầu số <b>156</b> hoặc <b>5656</b> của Bộ TT&TT.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             MỤC 8: CỔNG THÔNG TIN & CẢNH BÁO LỪA ĐẢO THEO MÙA
+        ====================================================================== -->
+        <section id="seasonal" class="scroll-mt-24 space-y-8">
+            <div>
+                <span class="text-sky-400 font-bold text-xs uppercase tracking-wider">Cập nhật thời sự Sinh viên Huế</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">8. Cổng Thông Tin & Cảnh Báo Theo Mùa</h2>
+                <p class="text-slate-300 text-sm mt-1">Các thủ đoạn biến tướng theo từng thời điểm trong năm học và kênh tra cứu chính thống.</p>
+            </div>
+
+            <!-- Cảnh báo lừa đảo theo mùa (Seasonal Alerts) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Mùa nhập học -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 border-t-4 border-t-amber-400 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold">Tháng 8 - Tháng 10</span>
+                        <i class="fa-solid fa-house-chimney-crack text-amber-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Mùa Nhập Học & Tân Sinh Viên</h3>
+                    <ul class="text-xs text-slate-200 space-y-2 leading-relaxed list-disc pl-4">
+                        <li><b>Lừa cọc phòng trọ ảo tại Huế:</b> Đăng ảnh phòng trọ đẹp giá siêu rẻ gần khu vực Trường Bia, Đống Đa, An Cựu; thúc giục tân sinh viên chuyển tiền giữ chỗ rồi chặn số.</li>
+                        <li><b>Giả mạo thông báo đóng học phí / Ký túc xá:</b> Gửi tin nhắn kèm link lạ yêu cầu nhập thông tin thẻ ngân hàng để "xác nhận nhập học".</li>
+                    </ul>
+                </div>
+
+                <!-- Mùa thi & Tốt nghiệp -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 border-t-4 border-t-sky-400 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-sky-400/15 text-sky-300 text-xs font-bold">Tháng 4 - Tháng 7</span>
+                        <i class="fa-solid fa-graduation-cap text-sky-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Mùa Thi & Tốt Nghiệp</h3>
+                    <ul class="text-xs text-slate-200 space-y-2 leading-relaxed list-disc pl-4">
+                        <li><b>Bẫy học bổng du học / trao đổi sinh viên:</b> Yêu cầu đóng "phí chứng minh tài chính" hoặc lệ phí xét duyệt hồ sơ gấp.</li>
+                        <li><b>Lừa đảo tuyển dụng thực tập sinh:</b> Mạo danh tập đoàn lớn tuyển CTV làm nhiệm vụ online, nạp tiền nhận hoa hồng trước khi cấp giấy xác nhận thực tập.</li>
+                    </ul>
+                </div>
+
+                <!-- Mùa Lễ Tết -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 border-t-4 border-t-rose-400 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-rose-400/15 text-rose-300 text-xs font-bold">Tháng 12 - Tháng 2</span>
+                        <i class="fa-solid fa-ticket text-rose-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Mùa Lễ Tết & Cuối Năm</h3>
+                    <ul class="text-xs text-slate-200 space-y-2 leading-relaxed list-disc pl-4">
+                        <li><b>Săn vé xe/vé tàu giá rẻ về quê:</b> Các fanpage giả mạo nhà xe bán vé Tết tuyến Huế đi các tỉnh, yêu cầu chuyển khoản 100% rồi biến mất.</li>
+                        <li><b>App vay tiền online "0% lãi suất":</b> Đánh vào nhu cầu chi tiêu cuối năm, dụ cài app độc hại để chiếm đoạt danh bạ và tống tiền.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Cổng thông tin hữu ích -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-globe text-sky-400"></i>
+                    <span>Danh Sách Cổng Thông Tin Chính Thống</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="https://khonggianmang.vn" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-ocean-950/70 hover:bg-ocean-800 border border-sky-400/25 transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-sky-300 group-hover:text-white">khonggianmang.vn</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-300">Trung tâm Giám sát an toàn không gian mạng quốc gia (NCSC).</p>
+                    </a>
+
+                    <a href="https://canhbao.khonggianmang.vn" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-ocean-950/70 hover:bg-ocean-800 border border-sky-400/25 transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-amber-300 group-hover:text-white">Cổng Cảnh báo ATTT</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-300">Báo cáo trực tuyến website, số điện thoại lừa đảo tới Cục ATTT.</p>
+                    </a>
+
+                    <a href="https://bocongan.gov.vn" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-ocean-950/70 hover:bg-ocean-800 border border-sky-400/25 transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-rose-300 group-hover:text-white">Cổng TTĐT Bộ Công an</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-300">Cập nhật cảnh báo tội phạm công nghệ cao & hướng dẫn tố giác.</p>
+                    </a>
+
+                    <a href="https://hueuni.edu.vn" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-ocean-950/70 hover:bg-ocean-800 border border-sky-400/25 transition group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-sm text-emerald-300 group-hover:text-white">Đại học Huế (HueUni)</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+                        </div>
+                        <p class="text-xs text-slate-300">Cổng thông tin chính thức của Đại học Huế & Đoàn Thanh niên - Hội SV.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="border-t border-sky-400/20 bg-ocean-950/90 mt-20 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-shield-halved text-sky-400 text-xl"></i>
+                <div>
+                    <div class="font-bold text-white text-sm">HUE-SHIELD AI - Dự án An toàn Không gian mạng Sinh viên Đại học Huế</div>
+                    <div>Nội dung tham khảo từ Cẩm nang An toàn trực tuyến (Cục An toàn thông tin & Google).</div>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <div>© 2026 Hue University Cyber Safety Initiative.</div>
+                <div class="text-sky-400/80 mt-0.5">Luôn nhớ nguyên tắc: Chậm lại • Kiểm tra tại chỗ • Dừng lại không gửi!</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         POPUP MODAL ĐỌC CHI TIẾT CẨM NANG & XEM VIDEO
+    ====================================================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ocean-950/85 backdrop-blur-md">
+        <div class="glass-card border border-sky-400/40 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-body">
+                <!-- Nội dung động -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT XỬ LÝ TOÀN BỘ LOGIC TƯƠNG TÁC
+    ====================================================================== -->
+    <script>
+        /* ---------------------------------------------------------------------
+           1. DỮ LIỆU CẨM NANG AN TOÀN SỐ MỞ RỘNG (12 CHUYÊN ĐỀ - MỤC 2)
+        ---------------------------------------------------------------------- */
+        const handbookArticles = [
+            // --- NHÓM 1: LỪA ĐẢO TÀI CHÍNH (3 BÀI) ---
+            {
+                id: 1,
+                category: 'finance',
+                catLabel: 'Lừa đảo tài chính',
+                readTime: '3 phút đọc',
+                icon: 'fa-user-secret',
+                color: 'text-rose-400',
+                title: 'Giả danh Cơ quan Pháp luật & Ngân hàng',
+                summary: 'Gọi điện đe dọa liên quan đường dây rửa tiền, ma túy hoặc khóa tài khoản, yêu cầu chuyển tiền "xác minh".',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Kẻ gian giả danh Công an, Viện kiểm sát, Tòa án hoặc nhân viên ngân hàng gọi điện thông báo sinh viên có liên quan đến vụ án hình sự, nợ xấu hoặc nâng cấp thẻ tín dụng. Chúng tạo áp lực tâm lý cực lớn, yêu cầu giữ bí mật tuyệt đối với gia đình/nhà trường và chuyển tiền vào "tài khoản tạm giữ" hoặc cài ứng dụng giả mạo (file .APK).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Gọi từ số di động lạ hoặc đầu số quốc tế (+84 lạ, +00...), tự xưng cán bộ điều tra và kết bạn Zalo để gửi "Lệnh bắt giữ" giả.</li>
+                                <li>Thúc ép phải chuyển tiền ngay lập tức để "chứng minh trong sạch".</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Cơ quan Công an <b>KHÔNG BAO GIỜ</b> làm việc, lấy lời khai hay yêu cầu chuyển tiền qua điện thoại, Zalo.</li>
+                                <li><b>KHÔNG</b> tải ứng dụng từ link lạ; <b>KHÔNG</b> cung cấp mã OTP, mật khẩu ngân hàng cho bất kỳ ai.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                category: 'finance',
+                catLabel: 'Lừa đảo tài chính',
+                readTime: '3 phút đọc',
+                icon: 'fa-money-bill-transfer',
+                color: 'text-purple-400',
+                title: 'Bẫy "Chuyển nhầm tiền" & Tín dụng đen Online',
+                summary: 'Tự nhiên nhận được khoản tiền lạ vào tài khoản, sau đó có người gọi đòi lại hoặc giả danh thu hồi nợ ép trả lãi cắt cổ.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Kẻ gian cố tình chuyển một khoản tiền vào tài khoản ngân hàng của sinh viên, sau đó gọi điện bảo "chuyển nhầm" và xin nhận lại ở một số tài khoản khác tên; hoặc vài tuần sau có đối tượng tự xưng bên cho vay gọi điện đòi cả gốc lẫn lãi cắt cổ vì cho rằng bạn đã vay tiền qua app.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Nội dung chuyển khoản mập mờ như "Giai ngan khoan vay..." hoặc không ghi rõ lý do.</li>
+                                <li>Người gọi điện yêu cầu chuyển trả vào một số tài khoản khác hoàn toàn với tài khoản đã gửi tiền cho bạn.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Tuyệt đối <b>KHÔNG</b> tiêu xài số tiền đó và <b>KHÔNG</b> tự ý chuyển trả lại cho số tài khoản lạ.</li>
+                                <li>Liên hệ trực tiếp với ngân hàng của bạn để thông báo giao dịch nhận nhầm và nhờ ngân hàng làm thủ tục tra soát, hoàn trả đúng chủ tài khoản gốc.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                category: 'finance',
+                catLabel: 'Lừa đảo tài chính',
+                readTime: '4 phút đọc',
+                icon: 'fa-briefcase',
+                color: 'text-orange-400',
+                title: 'Bẫy Việc nhẹ lương cao & Cộng tác viên chốt đơn',
+                summary: 'Tuyển CTV làm nhiệm vụ online, thanh toán đơn hàng ảo để nhận hoa hồng 10-20% nhưng sau đó chiếm đoạt tiền nạp.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Đánh vào nhu cầu kiếm thêm thu nhập trang trải học phí, sinh hoạt của sinh viên, các đối tượng đăng tin tuyển CTV tăng tương tác, chốt đơn Shopee/TikTok tại nhà. Ở 1-2 nhiệm vụ đầu giá trị thấp (100k-200k), chúng hoàn tiền gốc + hoa hồng rất nhanh để tạo lòng tin. Khi bạn nạp số tiền lớn (vài triệu đến hàng chục triệu), hệ thống báo "lỗi cú pháp" và ép nạp thêm tiền để rút gốc.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Công việc không yêu cầu kỹ năng, chỉ cần bấm like/chốt đơn nhưng hứa hẹn thu nhập 300.000đ - 1.000.000đ/ngày.</li>
+                                <li>Kéo vào nhóm Telegram có nhiều "chim mồi" khoe ảnh chuyển khoản nhận lãi liên tục.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Nhớ nguyên tắc: <b>Đi làm là để nhận lương, không bao giờ phải nạp tiền túi trước mới được làm việc!</b></li>
+                                <li>Tìm việc làm thêm qua Trung tâm Hỗ trợ Sinh viên Đại học Huế hoặc các doanh nghiệp có địa chỉ rõ ràng.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- NHÓM 2: BẢO MẬT MẠNG XÃ HỘI (3 BÀI) ---
+            {
+                id: 4,
+                category: 'social',
+                catLabel: 'Bảo mật MXH',
+                readTime: '3 phút đọc',
+                icon: 'fa-video',
+                color: 'text-sky-400',
+                title: 'Hack Facebook/Zalo & Cuộc gọi Deepfake mượn tiền',
+                summary: 'Chiếm quyền tài khoản hoặc dùng AI ghép khuôn mặt, giọng nói của bạn bè/người thân gọi video vay tiền gấp.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Sau khi chiếm được tài khoản Facebook/Zalo, kẻ gian nghiên cứu lịch sử trò chuyện để bắt chước cách xưng hô, sau đó nhắn tin mượn tiền bạn bè, người thân. Tinh vi hơn, chúng dùng công nghệ AI (Deepfake) ghép khuôn mặt chủ tài khoản vào cuộc gọi video chớp nhoáng 3-5 giây để tạo sự tin tưởng.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Cuộc gọi video ngắn, hình ảnh mờ/thiếu tự nhiên, âm thanh không khớp khẩu hình, vội vàng tắt máy với lý do "sóng yếu, đang bận".</li>
+                                <li>Số tài khoản nhận tiền mang tên một người lạ khác với người hỏi mượn.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Gọi điện thoại trực tiếp qua số di động truyền thống (không qua app MXH) để xác nhận trước khi chuyển tiền.</li>
+                                <li>Bật Xác thực 2 yếu tố (2FA) bằng ứng dụng Google Authenticator cho Facebook, Email.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                category: 'social',
+                catLabel: 'Bảo mật MXH',
+                readTime: '3 phút đọc',
+                icon: 'fa-link-slash',
+                color: 'text-cyan-400',
+                title: 'Link Phishing Bình chọn Cuộc thi & Cảnh báo Vi phạm',
+                summary: 'Tin nhắn từ bạn bè nhờ bình chọn "Tài năng sinh viên" hoặc email giả mạo Meta/Google báo khóa tài khoản.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Kẻ gian gửi tin nhắn nhờ bình chọn cho con/em tham gia cuộc thi ảnh, tài năng sinh viên kèm đường link trang web giả mạo. Khi bạn bấm vào và đăng nhập tài khoản Facebook/Gmail để bình chọn, toàn bộ thông tin đăng nhập sẽ bị gửi thẳng về máy chủ của hacker.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Tên miền trang web lạ, sai chính tả hoặc có đuôi bất thường như <code class="text-rose-300">.xyz, .top, .vip, .click</code>.</li>
+                                <li>Yêu cầu nhập lại mật khẩu và mã OTP 2FA ngay trên trang web bình chọn.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Kiểm tra kỹ thanh địa chỉ URL trước khi nhập mật khẩu.</li>
+                                <li>Thường xuyên kiểm tra mục "Nơi bạn đã đăng nhập" trong cài đặt bảo mật Facebook/Google để đăng xuất thiết bị lạ.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                category: 'social',
+                catLabel: 'Bảo mật MXH',
+                readTime: '3 phút đọc',
+                icon: 'fa-eye-slash',
+                color: 'text-indigo-400',
+                title: 'Chia sẻ Sáng suốt & Kiểm soát Quyền riêng tư MXH',
+                summary: 'Rủi ro khi đăng công khai lịch trình cá nhân, vị trí check-in thời gian thực và thông tin nhạy cảm lên mạng.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Theo Cẩm nang An toàn trực tuyến (Google & Cục ATTT), việc chia sẻ công khai mọi hình ảnh, lịch trình di chuyển, ảnh gia đình và thông tin cá nhân giúp kẻ xấu dễ dàng dựng hồ sơ tâm lý, từ đó thực hiện các kịch bản lừa đảo "người thân cấp cứu tại bệnh viện" hoặc đe dọa tống tiền.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Phân loại thông tin cần bảo vệ</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><b>Giữ cho riêng mình:</b> Mật khẩu, mã PIN, số CCCD, tài khoản ngân hàng, lịch trình cá nhân chi tiết.</li>
+                                <li><b>Chỉ gia đình & bạn bè thân:</b> Hình ảnh, video đời tư của bản thân và người thân.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Sử dụng công cụ <b>Kiểm tra quyền riêng tư (Privacy Checkup)</b> của Google (<code class="text-sky-300">g.co/PrivacyCheckup</code>) và Facebook để giới hạn đối tượng xem bài viết.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- NHÓM 3: MUA SẮM TRỰC TUYẾN (3 BÀI) ---
+            {
+                id: 7,
+                category: 'shopping',
+                catLabel: 'Mua sắm online',
+                readTime: '3 phút đọc',
+                icon: 'fa-cart-shopping',
+                color: 'text-amber-400',
+                title: 'Bẫy Mua sắm trực tuyến, Combo Du lịch & Trúng thưởng',
+                summary: 'Quảng cáo hàng hiệu/vé du lịch giá siêu rẻ hoặc báo trúng thưởng 50 triệu yêu cầu đóng phí vận chuyển.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Kẻ gian chạy quảng cáo "Deal siêu rẻ - Chỉ còn vài vé" cho các khu nghỉ dưỡng, vé máy bay hoặc gửi email/tin nhắn báo trúng giải thưởng lớn trị giá 50.000.000 VNĐ nhưng yêu cầu thanh toán trước 500.000 VNĐ "phí vận chuyển/lệ phí" qua đường link kèm theo.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Mức giá rẻ bất thường so với mặt bằng chung thị trường (giảm 70-80%) và luôn tạo cảm giác khan hiếm ("chỉ còn 2 suất").</li>
+                                <li>Yêu cầu chuyển khoản đặt cọc 100% trước khi nhận dịch vụ hoặc đóng phí để nhận thưởng.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Nghiên cứu kỹ thông tin người bán, địa chỉ, số điện thoại và đọc nhận xét từ người mua khác trên nhiều kênh uy tín.</li>
+                                <li>Không giao dịch ngoài sàn thương mại điện tử khi người bán dụ dỗ chuyển khoản trực tiếp.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                category: 'shopping',
+                catLabel: 'Mua sắm online',
+                readTime: '3 phút đọc',
+                icon: 'fa-truck-fast',
+                color: 'text-yellow-400',
+                title: 'Giả danh Shipper giao hàng & Bẫy "Hủy hội viên tự động"',
+                summary: 'Gọi điện báo giao đơn hàng lúc bạn vắng mặt, giục chuyển khoản rồi gửi link hủy gói cước để chiếm quyền điện thoại.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Kẻ gian thu thập thông tin đơn hàng bị lộ, gọi điện cho sinh viên đúng giờ đang học trên giảng đường để báo giao hàng. Sau khi bạn chuyển khoản tiền hàng, chúng nhắn tin bảo "gửi nhầm số tài khoản đăng ký thẻ hội viên shipper, mỗi tháng sẽ tự trừ 3,5 triệu đồng" và gửi đường link hướng dẫn hủy để chiếm đoạt tài khoản.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Hối thúc chuyển khoản gấp vì "đang đứng trước cổng trường/khu trọ".</li>
+                                <li>Dọa sẽ bị trừ tiền tự động hàng tháng và gửi link trang web lạ để "hủy dịch vụ".</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Kiểm tra trạng thái đơn hàng trực tiếp trên ứng dụng mua sắm (Shopee, Lazada, TikTok Shop) trước khi chuyển khoản.</li>
+                                <li>Tuyệt đối không bấm vào bất kỳ đường link "hủy hội viên" nào do shipper gửi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                category: 'shopping',
+                catLabel: 'Mua sắm online',
+                readTime: '2 phút đọc',
+                icon: 'fa-comments-dollar',
+                color: 'text-pink-400',
+                title: 'Lộ thông tin từ việc Bình luận trên Livestream bán hàng',
+                summary: 'Thói quen để lại số điện thoại, địa chỉ phòng trọ công khai dưới livestream giúp kẻ gian lên đơn hàng giả COD.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Nhiều sinh viên khi xem livestream bán quần áo, mỹ phẩm thường bình luận trực tiếp số điện thoại và địa chỉ trọ để chốt đơn. Các đối tượng lừa đảo dùng công cụ quét bình luận để lấy dữ liệu, sau đó gửi đơn hàng giả (hàng kém chất lượng/gạch đá) thu tiền COD trước khi shop thật giao hàng.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Nhận được bưu phẩm giao đến rất nhanh nhưng không cho đồng kiểm, tên shop gửi trên vận đơn không khớp với page bạn đã đặt.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><b>KHÔNG</b> bình luận công khai số điện thoại, địa chỉ nhà trên mạng xã hội; hãy nhắn tin riêng (Inbox) cho shop.</li>
+                                <li>Luôn kiểm tra kỹ mã vận đơn và yêu cầu đồng kiểm trước khi thanh toán.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+
+            // --- NHÓM 4: DỮ LIỆU CCCD & THIẾT BỊ (3 BÀI) ---
+            {
+                id: 10,
+                category: 'privacy',
+                catLabel: 'Dữ liệu CCCD & Thiết bị',
+                readTime: '3 phút đọc',
+                icon: 'fa-id-card',
+                color: 'text-emerald-400',
+                title: 'Bảo vệ Dữ liệu Cá nhân & Căn cước công dân (CCCD)',
+                summary: 'Nguy cơ bị đánh cắp ảnh chụp CCCD để đăng ký mã số thuế ảo, mở tài khoản ngân hàng mạo danh hoặc vay tín dụng đen.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Kẻ xấu thu thập ảnh chụp 2 mặt CCCD của sinh viên (từ các bài đăng khoe giấy tờ, hồ sơ xin việc online giả mạo hoặc cho thuê/mượn tài khoản ngân hàng) để đăng ký mã số thuế ảo, mở tài khoản ngân hàng đi lừa đảo người khác hoặc vay tiền trên các app tín dụng đen.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Các trang web tuyển dụng, cho thuê trọ hoặc nhận học bổng yêu cầu gửi ảnh chụp rõ nét 2 mặt CCCD kèm ảnh chân dung cầm CCCD.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><b>TUYỆT ĐỐI KHÔNG</b> cho thuê, cho mượn, bán tài khoản ngân hàng hoặc thông tin CCCD dưới mọi hình thức (vi phạm pháp luật và có thể bị truy cứu trách nhiệm hình sự).</li>
+                                <li>Không đăng ảnh thẻ sinh viên, CCCD, thẻ ngân hàng lên mạng xã hội.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 11,
+                category: 'privacy',
+                catLabel: 'Dữ liệu CCCD & Thiết bị',
+                readTime: '3 phút đọc',
+                icon: 'fa-mobile-screen-button',
+                color: 'text-teal-400',
+                title: 'Phòng tránh Mã độc (APK) & Bảo vệ Thiết bị Di động',
+                summary: 'Nguy cơ cài nhầm ứng dụng giả mạo VNeID, Tổng cục Thuế chứa mã độc chiếm quyền điều khiển điện thoại từ xa.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Kẻ gian gửi đường link tải ứng dụng giả mạo (đuôi <code class="text-rose-300">.apk</code> trên Android) mang giao diện giống hệt VNeID, Dịch vụ công hoặc Ngân hàng. Khi cài đặt và cấp quyền "Trợ năng (Accessibility)", mã độc sẽ âm thầm đọc trộm tin nhắn OTP và tự động chuyển tiền trong tài khoản ngân hàng.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Điện thoại nóng lên bất thường, tụt pin nhanh, màn hình tự động thao tác hoặc bị đen màn hình không tắt được.</li>
+                                <li>Ứng dụng yêu cầu cấp quyền "Cài đặt ứng dụng không rõ nguồn gốc" và quyền "Trợ năng".</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Chỉ tải ứng dụng từ kho chính thức <b>Google Play (có xác minh Google Play Protect)</b> và <b>Apple App Store</b>.</li>
+                                <li>Cài đặt tính năng <b>Khóa thiết bị từ xa</b> của Google/Apple để phòng trường hợp mất điện thoại.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 12,
+                category: 'privacy',
+                catLabel: 'Dữ liệu CCCD & Thiết bị',
+                readTime: '3 phút đọc',
+                icon: 'fa-wifi',
+                color: 'text-blue-300',
+                title: 'An toàn khi dùng Wi-Fi Công cộng & Quét mã QR lạ',
+                summary: 'Cẩn trọng với trạm phát Wi-Fi miễn phí không mật khẩu tại quán cà phê, bến xe và mã QR dán đè tại nơi công cộng.',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/30">
+                            <div class="font-bold text-rose-300 text-xs uppercase mb-1">1. Thủ đoạn thực tế</div>
+                            <p>Sinh viên thường học nhóm tại quán cà phê hoặc sử dụng Wi-Fi công cộng. Tin tặc có thể lập các điểm phát Wi-Fi giả mạo (Evil Twin) không mật khẩu để nghe lén dữ liệu truyền tải, hoặc dán đè mã QR độc hại (Quishing) lên các bảng thanh toán để dẫn hướng tới trang web đánh cắp tài khoản.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                            <div class="font-bold text-amber-300 text-xs uppercase mb-1">2. Dấu hiệu nhận biết</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Trạm Wi-Fi có tên gần giống quán cà phê nhưng mở tự do không cần mật khẩu, khi kết nối yêu cầu đăng nhập lại tài khoản Facebook/Google.</li>
+                                <li>Mã QR có dấu hiệu bị dán đè bằng giấy decal lên mã gốc.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                            <div class="font-bold text-emerald-300 text-xs uppercase mb-1">3. Giải pháp phòng tránh</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Hạn chế đăng nhập ứng dụng ngân hàng, chuyển khoản khi đang dùng Wi-Fi công cộng không bảo mật (nên chuyển sang mạng 4G/5G cá nhân).</li>
+                                <li>Kiểm tra kỹ đường link xem trước sau khi quét mã QR trước khi bấm mở.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentHandbookFilter = 'all';
+
+        function renderHandbook() {
+            const grid = document.getElementById('handbook-grid');
+            const keyword = document.getElementById('handbook-search').value.trim().toLowerCase();
+
+            const filtered = handbookArticles.filter(item => {
+                const matchCat = currentHandbookFilter === 'all' || item.category === currentHandbookFilter;
+                const matchText = !keyword || 
+                    item.title.toLowerCase().includes(keyword) || 
+                    item.summary.toLowerCase().includes(keyword) ||
+                    item.catLabel.toLowerCase().includes(keyword);
+                return matchCat && matchText;
+            });
+
+            document.getElementById('handbook-count-label').textContent = `Đang hiển thị ${filtered.length} / ${handbookArticles.length} chuyên đề`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-8 text-center text-slate-300">
+                        <i class="fa-solid fa-folder-open text-3xl text-sky-400 mb-2"></i>
+                        <p class="text-sm">Không tìm thấy chuyên đề nào khớp với từ khóa <b>"${escapeHtml(keyword)}"</b>.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = filtered.map(item => `
+                <div onclick="openArticleModal(${item.id})" class="glass-card glass-card-hover rounded-3xl p-6 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold ${item.color}">${item.catLabel}</span>
+                                <span class="text-[11px] text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${item.readTime}</span>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-ocean-950/70 flex items-center justify-center ${item.color} group-hover:scale-110 transition shrink-0">
+                                <i class="fa-solid ${item.icon} text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-sky-300 transition mb-2">${item.title}</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">${item.summary}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-sky-300">
+                        <span>Đọc chi tiết thủ đoạn & cách phòng tránh</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleHandbookSearch() {
+            renderHandbook();
+        }
+
+        // Xử lý nút lọc Cẩm nang
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-sky-500', 'text-white');
+                    b.classList.add('bg-white/10', 'text-slate-200');
+                });
+                btn.classList.remove('bg-white/10', 'text-slate-200');
+                btn.classList.add('bg-sky-500', 'text-white');
+                currentHandbookFilter = btn.dataset.filter;
+                renderHandbook();
+            });
+        });
+
+        function openArticleModal(id) {
+            const art = handbookArticles.find(a => a.id === id);
+            if (!art) return;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">${art.catLabel}</span>
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${art.readTime}</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-white">${art.title}</h3>
+                    <div class="text-sm text-slate-200 leading-relaxed">${art.content}</div>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.getElementById('detail-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.getElementById('detail-modal').classList.remove('flex');
+            document.getElementById('modal-body').innerHTML = '';
+        }
+
+        /* ---------------------------------------------------------------------
+           2. BỘ VIDEO MINH HỌA TÌNH HUỐNG (MỤC 3)
+        ---------------------------------------------------------------------- */
+        const situationVideos = [
+            {
+                id: 'v1',
+                tag: 'Tình huống #01 • Việc làm thêm',
+                title: 'Bẫy "Việc nhẹ lương cao - Chốt đơn nhận hoa hồng"',
+                duration: '03:45',
+                lesson: 'Không có công việc online nào yêu cầu sinh viên phải nạp tiền trước để nhận nhiệm vụ. Nhiệm vụ đầu thường được trả lãi nhỏ để tạo lòng tin, sau đó chiếm đoạt toàn bộ số tiền lớn ở các nhiệm vụ sau.',
+                youtubeId: 'dQw4w9WgXcQ',
+                scenarioSteps: [
+                    '1. Mời gọi làm CTV Shopee/TikTok tại nhà, lương 300k-500k/ngày.',
+                    '2. Cho làm 2 đơn giá trị thấp (100k) và hoàn tiền + hoa hồng ngay lập tức.',
+                    '3. Dụ vào nhóm Telegram VIP nạp 5 - 20 triệu rồi báo "sai cú pháp" để khóa tiền.'
+                ]
+            },
+            {
+                id: 'v2',
+                tag: 'Tình huống #02 • Mạo danh Shipper / Công an',
+                title: 'Kịch bản "Giả danh Shipper giao hàng & Công an điều tra"',
+                duration: '04:20',
+                lesson: 'Kẻ gian gọi báo có đơn hàng 0 đồng hoặc đơn hàng cần chuyển khoản trước, sau đó dẫn dụ nạn nhân bấm vào link hủy gói cước/cài app VNeID giả mạo để chiếm quyền điều khiển điện thoại.',
+                youtubeId: 'M7lc1UVf-VE',
+                scenarioSteps: [
+                    '1. Giả danh shipper gọi lúc sinh viên đang đi học trên giảng đường, giục chuyển khoản.',
+                    '2. Nếu nạn nhân báo chuyển nhầm, gửi link "hủy hội viên tự động trừ tiền".',
+                    '3. Chiếm quyền truy cập màn hình điện thoại và rút sạch tiền trong app ngân hàng.'
+                ]
+            },
+            {
+                id: 'v3',
+                tag: 'Tình huống #03 • Mạng xã hội',
+                title: 'Chiếm đoạt Facebook mượn tiền bạn bè qua Deepfake',
+                duration: '02:55',
+                lesson: 'Luôn kiểm tra chéo qua cuộc gọi di động truyền thống trước khi chuyển tiền cho bất kỳ ai nhắn tin mượn qua Messenger/Zalo, kể cả khi người đó gọi video ngắn.',
+                youtubeId: 'ysz5S6PUM-U',
+                scenarioSteps: [
+                    '1. Gửi link bình chọn cuộc thi sinh viên để đánh cắp mật khẩu Facebook.',
+                    '2. Dùng video cũ cắt ghép thành cuộc gọi AI chớp nhoáng 3 giây.',
+                    '3. Nhắn tin hỏi mượn tiền gấp với lý do đóng học phí hoặc viện phí.'
+                ]
+            }
+        ];
+
+        function renderVideos() {
+            const grid = document.getElementById('video-grid');
+            grid.innerHTML = situationVideos.map(v => `
+                <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div onclick="openVideoModal('${v.id}')" class="relative h-48 bg-gradient-to-br from-blue-800 via-ocean-800 to-ocean-950 flex flex-col items-center justify-center p-6 cursor-pointer group border-b border-sky-400/20">
+                            <div class="w-14 h-14 rounded-full bg-rose-600/90 group-hover:bg-rose-500 text-white flex items-center justify-center shadow-xl shadow-rose-600/40 group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play text-xl ml-1"></i>
+                            </div>
+                            <span class="mt-3 text-xs font-semibold text-sky-200">Bấm để xem mô phỏng tình huống</span>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-ocean-950/80 text-[11px] font-semibold text-sky-300">${v.tag}</span>
+                            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/70 text-[11px] font-mono text-white">${v.duration}</span>
+                        </div>
+
+                        <div class="p-5 space-y-3">
+                            <h3 class="font-bold text-base text-white leading-snug">${v.title}</h3>
+                            <div class="p-3.5 rounded-2xl bg-ocean-950/65 border border-sky-400/15">
+                                <div class="text-[11px] font-bold text-amber-300 uppercase mb-1">
+                                    <i class="fa-solid fa-graduation-cap mr-1"></i> Bài học rút ra:
+                                </div>
+                                <p class="text-xs text-slate-200 leading-relaxed">${v.lesson}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openVideoModal(videoId) {
+            const v = situationVideos.find(item => item.id === videoId);
+            if (!v) return;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-4">
+                    <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">${v.tag}</span>
+                    <h3 class="text-xl font-extrabold text-white">${v.title}</h3>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-ocean-950 border border-sky-400/30">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.youtubeId}" title="${v.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="bg-ocean-950/80 p-4 rounded-2xl border border-sky-400/20 space-y-2">
+                        <div class="text-xs font-bold text-sky-300 uppercase">Diễn biến kịch bản lừa đảo:</div>
+                        <ul class="text-xs text-slate-200 space-y-1.5">
+                            ${v.scenarioSteps.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.getElementById('detail-modal').classList.add('flex');
+        }
+
+        /* ---------------------------------------------------------------------
+           3. CHATBOT AI PHẢN HỒI THÔNG MINH THEO TỪ KHÓA (MỤC 1)
+        ---------------------------------------------------------------------- */
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+
+        const aiKnowledgeBase = [
+            {
+                keywords: ['trúng thưởng', 'link', 'nhận quà', 'tin nhắn', '50 triệu', '500k', 'phí vận chuyển', 'kiểm tra'],
+                risk: 'CẢNH BÁO ĐỎ: DẤU HIỆU LỪA ĐẢO RÕ RÀNG 🚨',
+                reply: `Tin nhắn bạn vừa cung cấp có <b>3 dấu hiệu lừa đảo kinh điển</b>:<br>
+                1. Đánh vào tâm lý ham lợi ích lớn (trúng thưởng bất ngờ).<br>
+                2. Yêu cầu đóng một khoản phí nhỏ trước ("phí vận chuyển/thuế") để nhận thưởng.<br>
+                3. Dẫn dụ bấm vào đường link lạ nhằm đánh cắp thông tin đăng nhập hoặc tài khoản ngân hàng.<br><br>
+                👉 <b>Khuyến nghị:</b> Tuyệt đối KHÔNG bấm vào link, KHÔNG chuyển tiền. Hãy xóa tin nhắn và chặn người gửi ngay!`
+            },
+            {
+                keywords: ['công an', 'viện kiểm sát', 'tòa án', 'giả danh', 'điều tra', 'rửa tiền', 'ma túy', 'triệu tập'],
+                risk: 'CẢNH BÁO: GIẢ DANH CƠ QUAN PHÁP LUẬT 👮',
+                reply: `Đây là thủ đoạn <b>giả danh cơ quan chức năng</b> nhắm vào tâm lý sợ hãi của sinh viên:<br>
+                • Cơ quan Công an, Viện kiểm sát <b>không bao giờ</b> gọi điện yêu cầu chuyển tiền vào tài khoản cá nhân để "chứng minh trong sạch" hay "phục vụ điều tra".<br>
+                • Không bao giờ gửi lệnh bắt giữ qua Zalo/Facebook.<br><br>
+                👉 <b>Cách xử lý:</b> Cúp máy ngay lập tức! Nếu còn nghi ngờ, hãy đến trực tiếp Công an phường nơi bạn đang trọ ở Huế để xác minh.`
+            },
+            {
+                keywords: ['cccd', 'căn cước', 'lộ thông tin', 'tài khoản ngân hàng', 'cmnd', 'mã số thuế'],
+                risk: 'HƯỚNG DẪN XỬ LÝ LỘ THÔNG TIN CCCD 🪪',
+                reply: `Nếu bạn lỡ gửi ảnh CCCD hoặc thông tin cá nhân cho người lạ, hãy thực hiện ngay:<br>
+                1. <b>Cảnh giác cuộc gọi lạ:</b> Kẻ gian có thể dùng số CCCD để hù dọa bạn đang nợ xấu hoặc dính án.<br>
+                2. <b>Kiểm tra mã số thuế & tài khoản:</b> Tra cứu trên app <i>eTax Mobile</i> xem có bị đăng ký mã số thuế ảo không, và kiểm tra qua CIC xem có khoản vay lạ nào đứng tên mình không.<br>
+                3. <b>Trình báo mất/lộ giấy tờ:</b> Báo với Công an địa phương để lập biên bản phòng ngừa rủi ro pháp lý về sau.`
+            },
+            {
+                keywords: ['việc nhẹ', 'lương cao', 'cộng tác viên', 'ctv', 'chốt đơn', 'nhiệm vụ', 'hoa hồng', 'telegram'],
+                risk: 'CẢNH BÁO: BẪY VIỆC NHẸ LƯƠNG CAO 💼',
+                reply: `100% mô hình <b>"Cộng tác viên online nạp tiền chốt đơn hưởng hoa hồng"</b> là lừa đảo chiếm đoạt tài sản!<br>
+                • Ban đầu chúng sẽ trả lãi thật vài chục nghìn đồng cho các đơn nhỏ để sinh viên tin tưởng.<br>
+                • Khi bạn nạp số tiền lớn (vài triệu đến hàng chục triệu), hệ thống sẽ báo "lỗi thao tác" và ép nạp thêm tiền để rút gốc.<br><br>
+                👉 <b>Lời khuyên:</b> Dừng nạp tiền ngay lập tức và thoát khỏi các nhóm Telegram/Zalo đó!`
+            },
+            {
+                keywords: ['mượn tiền', 'vay tiền', 'hack', 'facebook', 'zalo', 'deepfake', 'gọi video'],
+                risk: 'CẢNH BÁO: HACK TÀI KHOẢN / DEEPFAKE VAY TIỀN 🎭',
+                reply: `Khi bạn bè hoặc người thân nhắn tin/gọi video ngắn hỏi mượn tiền gấp:<br>
+                1. <b>Dừng chuyển khoản ngay!</b><br>
+                2. Gọi lại bằng <b>số điện thoại di động thông thường</b> (không gọi qua Messenger/Zalo) để xác nhận giọng nói và hoàn cảnh thực tế.<br>
+                3. Kiểm tra kỹ tên chủ tài khoản nhận tiền: nếu khác tên người quen thì chắc chắn là kẻ gian.`
+            },
+            {
+                keywords: ['phòng trọ', 'cọc trọ', 'thuê trọ', 'tân sinh viên', 'huế'],
+                risk: 'CẢNH BÁO: LỪA ĐẢO CỌC PHÒNG TRỌ TẠI HUẾ 🏠',
+                reply: `Sinh viên tìm trọ ở Huế cần đặc biệt lưu ý:<br>
+                • Không chuyển tiền cọc giữ phòng chỉ qua hình ảnh/video trên Facebook khi chưa đến xem trực tiếp.<br>
+                • Yêu cầu xem giấy tờ chủ nhà/hợp đồng rõ ràng và tham khảo ý kiến từ Hội Sinh viên hoặc nhóm review phòng trọ uy tín của trường.`
+            }
+        ];
+
+        function appendMessage(sender, htmlContent) {
+            const wrapper = document.createElement('div');
+            if (sender === 'user') {
+                wrapper.className = 'flex items-end justify-end gap-2';
+                wrapper.innerHTML = `
+                    <div class="bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-[85%] shadow-md">
+                        ${escapeHtml(htmlContent)}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-3';
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0 mt-1">
+                        <i class="fa-solid fa-robot text-sky-300 text-xs"></i>
+                    </div>
+                    <div class="bg-ocean-800/95 border border-sky-400/25 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-100 max-w-[88%] leading-relaxed shadow-md">
+                        ${htmlContent}
+                    </div>
+                `;
+            }
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const typing = document.createElement('div');
+            typing.id = 'typing-indicator';
+            typing.className = 'flex items-start gap-3';
+            typing.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-robot text-sky-300 text-xs"></i>
+                </div>
+                <div class="bg-ocean-800/90 border border-sky-400/20 rounded-2xl rounded-tl-none px-4 py-3.5 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sky-400 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-sky-400 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-sky-400 typing-dot"></span>
+                </div>
+            `;
+            chatMessages.appendChild(typing);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        function generateAIResponse(userText) {
+            const lower = userText.toLowerCase();
+            for (const item of aiKnowledgeBase) {
+                if (item.keywords.some(kw => lower.includes(kw))) {
+                    return `<div class="text-xs font-extrabold text-amber-300 mb-1.5 pb-1.5 border-b border-white/10">${item.risk}</div>${item.reply}`;
+                }
+            }
+            return `Mình đã ghi nhận tình huống của bạn. Để phòng tránh rủi ro, bạn hãy áp dụng ngay <b>Nguyên tắc 3 Bước An toàn</b>:<br>
+            1️⃣ <b>Chậm lại:</b> Không hành động vội vàng khi bị thúc ép thời gian.<br>
+            2️⃣ <b>Kiểm tra tại chỗ:</b> Đối chiếu thông tin qua số hotline chính thức của ngân hàng, nhà trường hoặc cơ quan chức năng.<br>
+            3️⃣ <b>Dừng lại! Không gửi:</b> Tuyệt đối không chuyển tiền, không cung cấp mã OTP hay bấm vào đường link lạ.<br><br>
+            Bạn có thể mô tả rõ hơn (ví dụ: <i>cuộc gọi giả công an, tin nhắn trúng thưởng, việc nhẹ lương cao, cọc phòng trọ...</i>) để mình phân tích sâu hơn nhé!`;
+        }
+
+        function handleUserMessage(text) {
+            const clean = text.trim();
+            if (!clean) return;
+            appendMessage('user', clean);
+            showTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator();
+                const responseHtml = generateAIResponse(clean);
+                appendMessage('ai', responseHtml);
+            }, 850);
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = chatInput.value;
+            chatInput.value = '';
+            handleUserMessage(val);
+        });
+
+        function sendQuickPrompt(promptText) {
+            handleUserMessage(promptText);
+        }
+
+        function resetChat() {
+            chatMessages.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center shrink-0 mt-1">
+                        <i class="fa-solid fa-shield-virus text-sky-300 text-xs"></i>
+                    </div>
+                    <div class="bg-ocean-800/90 border border-sky-400/20 rounded-2xl rounded-tl-none px-4 py-3 text-sm text-slate-100 max-w-[85%] leading-relaxed">
+                        Cuộc trò chuyện đã được làm mới! Hãy nhập nội dung bạn cần kiểm tra an toàn nhé. 🛡️
+                    </div>
+                </div>
+            `;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        /* ---------------------------------------------------------------------
+           4. TRẮC NGHIỆM TƯƠNG TÁC TỪNG CÂU MỘT & CẤP CHỨNG NHẬN (MỤC 4)
+        ---------------------------------------------------------------------- */
+        const quizQuestions = [
+            {
+                q: "Câu 1: Theo Cẩm nang An toàn trực tuyến, mật khẩu nào dưới đây có độ bảo mật mạnh nhất?",
+                options: ["HueUniversity2004", "123456789@", "5Aetmcxt# (lấy chữ cái đầu câu hát + ký tự đặc biệt)", "NguyenVanAn123"],
+                answer: 2,
+                explanation: "Mật khẩu mạnh nên dài ít nhất 8 ký tự, kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt theo quy tắc câu nói/bài hát dễ nhớ nhưng người khác không thể đoán được."
+            },
+            {
+                q: "Câu 2: Bạn nhận được cuộc gọi video từ tài khoản Facebook của bạn cùng lớp hỏi mượn 2 triệu đồng, nhưng video chỉ kéo dài 3 giây, khuôn mặt hơi đơ và ngắt máy với lý do 'mạng yếu'. Bạn nên làm gì đầu tiên?",
+                options: ["Chuyển tiền ngay vì bạn đang cần gấp", "Gọi điện thoại trực tiếp qua số di động thông thường của bạn đó để xác minh", "Nhắn tin hỏi số tài khoản để chuyển khoản", "Chặn luôn tài khoản Facebook đó"],
+                answer: 1,
+                explanation: "Đây là dấu hiệu điển hình của lừa đảo chiếm đoạt tài khoản kết hợp công nghệ Deepfake. Hãy liên lạc trực tiếp qua kênh khác (số điện thoại di động) để xác nhận trước khi chuyển tiền."
+            },
+            {
+                q: "Câu 3: Một người tự xưng là Cán bộ Công an TP. Huế gọi điện thông báo bạn liên quan đến đường dây rửa tiền, yêu cầu giữ bí mật và chuyển tiền vào 'tài khoản tạm giữ' để xác minh. Bạn xử lý thế nào?",
+                options: ["Làm theo hướng dẫn để chứng minh mình vô tội", "Cúp máy ngay lập tức vì cơ quan Công an không bao giờ yêu cầu chuyển tiền qua điện thoại", "Gửi ảnh chụp CCCD qua Zalo để họ kiểm tra", "Vay tiền bạn bè để chuyển cho đủ số tiền yêu cầu"],
+                answer: 1,
+                explanation: "Cơ quan Công an, Viện kiểm sát, Tòa án tuyệt đối không làm việc, không gửi lệnh bắt giữ và không yêu cầu chuyển tiền qua điện thoại hay mạng xã hội."
+            },
+            {
+                q: "Câu 4: Khi xem livestream bán hàng trên mạng xã hội, hành động nào sau đây tiềm ẩn nguy cơ lộ lọt thông tin cá nhân?",
+                options: ["Nhắn tin riêng (Inbox) cho shop uy tín", "Bình luận công khai số điện thoại và địa chỉ phòng trọ ngay dưới livestream", "Đặt hàng qua sàn thương mại điện tử chính thức", "Kiểm tra đánh giá của người mua trước"],
+                answer: 1,
+                explanation: "Bình luận công khai số điện thoại và địa chỉ tạo điều kiện cho kẻ xấu thu thập dữ liệu để giả danh shipper giao hàng lừa đảo."
+            },
+            {
+                q: "Câu 5: Bạn nhận được email thông báo trúng giải thưởng 50.000.000 VNĐ, yêu cầu đóng trước 500.000 VNĐ 'phí vận chuyển' qua một đường link kèm theo trong vòng 2 giờ. Bạn sẽ làm gì?",
+                options: ["Chuyển ngay 500.000 VNĐ vì phí nhỏ so với giải thưởng", "Không bấm vào link, không chuyển tiền; kiểm tra qua kênh chính thức nếu từng tham gia chương trình", "Hỏi bạn bè xem có nên chuyển không", "Nhập thông tin thẻ ngân hàng vào link để nhận thưởng tự động"],
+                answer: 1,
+                explanation: "Kẻ lừa đảo luôn tạo cảm giác cấp bách về thời gian và yêu cầu đóng phí trước qua đường link giả mạo để chiếm đoạt tiền và thông tin thẻ."
+            },
+            {
+                q: "Câu 6: Khi tải ứng dụng trên điện thoại Android, biện pháp nào giúp hạn chế cài nhầm mã độc đánh cắp tài khoản ngân hàng?",
+                options: ["Tải file .APK từ đường link do người lạ gửi qua Zalo", "Chỉ tải ứng dụng từ CH Play (Google Play Store) đã được xác minh bởi Google Play Protect", "Tắt toàn bộ cảnh báo bảo mật của điện thoại", "Cấp quyền 'Trợ năng (Accessibility)' cho mọi ứng dụng lạ"],
+                answer: 1,
+                explanation: "Google Play Protect giúp quét và phát hiện ứng dụng độc hại. Tuyệt đối không cài file APK từ nguồn không xác định."
+            },
+            {
+                q: "Câu 7: Một khu du lịch quảng cáo 'Deal siêu rẻ - Chỉ còn 2 vé cuối cùng' và yêu cầu chuyển khoản đặt cọc ngay lập tức để giữ chỗ. Bạn nên làm gì?",
+                options: ["Chuyển khoản ngay kẻo hết vé", "Nghiên cứu thông tin khu du lịch qua nhiều kênh chính thống và đọc đánh giá đáng tin cậy trước khi đặt", "Gửi ảnh CCCD để đặt vé trước", "Tin tưởng tuyệt đối vào bài quảng cáo chạy trên mạng"],
+                answer: 1,
+                explanation: "Luôn áp dụng nguyên tắc 'Chậm lại - Kiểm tra tại chỗ' đối với các quảng cáo giá rẻ bất thường."
+            },
+            {
+                q: "Câu 8: Tự nhiên tài khoản ngân hàng của bạn nhận được 3.000.000 VNĐ từ một người lạ, sau đó có người gọi điện bảo 'chuyển nhầm' và xin chuyển trả vào một số tài khoản khác. Cách xử lý an toàn nhất là gì?",
+                options: ["Chuyển trả ngay vào số tài khoản mới mà họ đọc qua điện thoại", "Rút tiền mặt ra tiêu xài", "Không tự ý chuyển khoản; liên hệ trực tiếp ngân hàng của bạn để nhờ hỗ trợ hoàn trả đúng chủ tài khoản gốc", "Chặn số điện thoại người gọi"],
+                answer: 2,
+                explanation: "Đây có thể là bẫy tín dụng đen hoặc rửa tiền. Hãy làm việc thông qua ngân hàng để đảm bảo minh bạch và an toàn pháp lý."
+            },
+            {
+                q: "Câu 9: Chức năng 'Xác thực 2 bước (2FA)' mang lại lợi ích quan trọng nhất nào cho tài khoản của sinh viên?",
+                options: ["Giúp mạng Wi-Fi chạy nhanh hơn", "Ngay cả khi bị lộ mật khẩu, kẻ gian vẫn không thể đăng nhập nếu không có mã xác thực từ điện thoại của bạn", "Tự động khôi phục tiền đã chuyển nhầm", "Giúp mật khẩu ngắn hơn"],
+                answer: 1,
+                explanation: "Xác thực 2 bước tạo thêm lớp khiên bảo vệ thứ hai thông qua mã OTP hoặc ứng dụng xác thực trên thiết bị cá nhân."
+            },
+            {
+                q: "Câu 10: Nguyên tắc 3 bước vàng của Cục An toàn thông tin khi đứng trước một tình huống nghi ngờ lừa đảo trực tuyến là gì?",
+                options: ["Nhanh chóng - Chuyển khoản - Xóa dấu vết", "Chậm lại - Kiểm tra tại chỗ - Dừng lại! Không gửi", "Bấm link - Nhập OTP - Báo công an", "Chia sẻ công khai - Hỏi nhóm chat - Làm theo số đông"],
+                answer: 1,
+                explanation: "3 nguyên tắc cốt lõi để phòng tránh lừa đảo trực tuyến là: Chậm lại, Kiểm tra tại chỗ, và Dừng lại! Không gửi."
+            },
+            {
+                q: "Câu 11: Đầu năm học mới, một tài khoản đăng bài cho thuê phòng trọ gần Đại học Huế với giá chỉ 700.000đ/tháng (đầy đủ điều hòa, máy giặt) và giục tân sinh viên chuyển cọc 500.000đ giữ phòng vì 'có nhiều người đang hỏi'. Bạn nên làm gì?",
+                options: ["Chuyển cọc ngay vì giá quá hời", "Không chuyển cọc khi chưa đến xem phòng trực tiếp và xác minh thông tin chủ trọ", "Gửi ảnh thẻ sinh viên để xin giảm tiền cọc", "Nhờ người lạ trên mạng đi xem hộ và chuyển tiền cho họ"],
+                answer: 1,
+                explanation: "Lừa đảo cọc phòng trọ ảo mùa nhập học rất phổ biến tại các thành phố đại học. Tuyệt đối không đặt cọc online khi chưa kiểm tra thực tế."
+            },
+            {
+                q: "Câu 12: Cổng thông tin chính thức của Trung tâm Giám sát an toàn không gian mạng quốc gia để tra cứu và báo cáo lừa đảo trực tuyến tại Việt Nam là địa chỉ nào?",
+                options: ["khonggianmang.vn và canhbao.khonggianmang.vn", "luadao-mienphi.xyz", "kiemtra-baomat24h.net", "congthongtin-sinhviensale.com"],
+                answer: 0,
+                explanation: "khonggianmang.vn và canhbao.khonggianmang.vn là các trang chính thức do Cục An toàn thông tin vận hành."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // Lưu dạng { questionIndex: chosenOptionIndex }
+        let autoAdvanceTimer = null;
+
+        function renderQuizStep() {
+            const total = quizQuestions.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            const correctCount = Object.entries(userAnswers).filter(([idx, ans]) => quizQuestions[idx].answer === ans).length;
+
+            // Cập nhật thanh tiến trình & điểm số
+            document.getElementById('quiz-score-badge').textContent = `${correctCount} / ${total}`;
+            document.getElementById('quiz-step-label').textContent = `Câu hỏi ${currentQuestionIndex + 1} / ${total}`;
+            const percent = Math.round((answeredCount / total) * 100);
+            document.getElementById('quiz-percent-label').textContent = `Hoàn thành: ${percent}% (${answeredCount}/${total} câu)`;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            // Render các chấm điều hướng câu hỏi
+            const dotsHtml = quizQuestions.map((_, idx) => {
+                let dotClass = 'bg-ocean-950 text-slate-400 border-white/15';
+                if (userAnswers[idx] !== undefined) {
+                    dotClass = userAnswers[idx] === quizQuestions[idx].answer
+                        ? 'bg-emerald-500/30 text-emerald-300 border-emerald-400/60'
+                        : 'bg-rose-500/30 text-rose-300 border-rose-400/60';
+                }
+                if (idx === currentQuestionIndex) {
+                    dotClass += ' ring-2 ring-sky-400 scale-110 font-bold';
+                }
+                return `<button onclick="jumpToQuestion(${idx})" class="w-7 h-7 rounded-lg border text-[11px] transition ${dotClass}">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('quiz-dots').innerHTML = dotsHtml;
+
+            // Render thẻ câu hỏi hiện tại
+            const item = quizQuestions[currentQuestionIndex];
+            const hasAnswered = userAnswers[currentQuestionIndex] !== undefined;
+            const chosen = userAnswers[currentQuestionIndex];
+            const isCorrect = hasAnswered && chosen === item.answer;
+
+            const optionsHtml = item.options.map((opt, oIndex) => {
+                let btnStyle = 'bg-ocean-950/60 hover:bg-ocean-800/90 border-sky-400/20 text-slate-100 cursor-pointer';
+                let badgeIcon = `<span class="w-6 h-6 rounded-full bg-white/10 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + oIndex)}</span>`;
+
+                if (hasAnswered) {
+                    btnStyle = 'cursor-default opacity-75 border-white/10 bg-ocean-950/40 text-slate-300';
+                    if (oIndex === item.answer) {
+                        btnStyle = 'border-emerald-400 bg-emerald-500/20 text-white font-semibold shadow-md shadow-emerald-950/40';
+                        badgeIcon = `<span class="w-6 h-6 rounded-full bg-emerald-500 text-ocean-950 text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></span>`;
+                    } else if (oIndex === chosen && chosen !== item.answer) {
+                        btnStyle = 'border-rose-400 bg-rose-500/20 text-rose-200';
+                        badgeIcon = `<span class="w-6 h-6 rounded-full bg-rose-500 text-white text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></span>`;
+                    }
+                }
+
+                return `
+                    <button type="button" ${hasAnswered ? 'disabled' : `onclick="answerCurrentQuestion(${oIndex})"`}
+                        class="w-full text-left flex items-center gap-3.5 p-4 rounded-2xl border transition ${btnStyle}">
+                        ${badgeIcon}
+                        <span class="text-xs sm:text-sm leading-relaxed">${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const feedbackHtml = hasAnswered ? `
+                <div class="mt-5 p-4 rounded-2xl border animate-fade-in ${isCorrect ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200' : 'bg-rose-500/15 border-rose-400/40 text-rose-200'}">
+                    <div class="font-bold text-xs sm:text-sm mb-1">
+                        ${isCorrect ? '<i class="fa-solid fa-circle-check mr-1"></i> Chính xác!' : '<i class="fa-solid fa-circle-xmark mr-1"></i> Chưa chính xác!'}
+                    </div>
+                    <p class="text-xs leading-relaxed">${item.explanation}</p>
+                </div>
+            ` : '';
+
+            const isLastQuestion = currentQuestionIndex === total - 1;
+            const nextBtnLabel = isLastQuestion ? 'Xem kết quả & Nhận chứng nhận' : 'Câu tiếp theo';
+            const nextBtnIcon = isLastQuestion ? 'fa-award' : 'fa-arrow-right';
+
+            document.getElementById('quiz-single-card').innerHTML = `
+                <div class="animate-fade-in space-y-5">
+                    <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${item.q}</h3>
+                    <div class="space-y-3">
+                        ${optionsHtml}
+                    </div>
+                    ${feedbackHtml}
+
+                    <!-- Thanh điều hướng Trước / Tiếp theo -->
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                        <button type="button" onclick="prevQuestion()" ${currentQuestionIndex === 0 ? 'disabled' : ''}
+                            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:pointer-events-none text-xs font-semibold text-white transition flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i> Câu trước
+                        </button>
+
+                        ${hasAnswered ? `
+                            <button type="button" onclick="nextOrFinishQuiz()"
+                                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/30 transition flex items-center gap-2">
+                                <span>${nextBtnLabel}</span>
+                                <i class="fa-solid ${nextBtnIcon}"></i>
+                            </button>
+                        ` : `
+                            <span class="text-xs text-slate-400 italic">Chọn một đáp án để tiếp tục...</span>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerCurrentQuestion(optionIndex) {
+            if (userAnswers[currentQuestionIndex] !== undefined) return;
+            userAnswers[currentQuestionIndex] = optionIndex;
+            renderQuizStep();
+
+            // Tự động nhảy sang câu tiếp theo sau 1.6 giây (nếu chưa phải câu cuối)
+            clearTimeout(autoAdvanceTimer);
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                autoAdvanceTimer = setTimeout(() => {
+                    currentQuestionIndex++;
+                    renderQuizStep();
+                }, 1600);
+            }
+        }
+
+        function prevQuestion() {
+            clearTimeout(autoAdvanceTimer);
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuizStep();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            clearTimeout(autoAdvanceTimer);
+            currentQuestionIndex = idx;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-single-card').classList.remove('hidden');
+            document.getElementById('quiz-progress-wrapper').classList.remove('hidden');
+            renderQuizStep();
+        }
+
+        function nextOrFinishQuiz() {
+            clearTimeout(autoAdvanceTimer);
+            const total = quizQuestions.length;
+            if (currentQuestionIndex < total - 1) {
+                currentQuestionIndex++;
+                renderQuizStep();
+            } else {
+                // Kiểm tra xem đã trả lời hết tất cả các câu chưa
+                const unansweredIdx = quizQuestions.findIndex((_, idx) => userAnswers[idx] === undefined);
+                if (unansweredIdx !== -1) {
+                    currentQuestionIndex = unansweredIdx;
+                    renderQuizStep();
+                    return;
+                }
+                showFinalQuizResult();
+            }
+        }
+
+        function showFinalQuizResult() {
+            const total = quizQuestions.length;
+            const score = Object.entries(userAnswers).filter(([idx, ans]) => quizQuestions[idx].answer === ans).length;
+            const percent = Math.round((score / total) * 100);
+            const studentName = document.getElementById('student-name').value.trim() || 'Sinh viên Đại học Huế';
+            const today = new Date().toLocaleDateString('vi-VN');
+
+            document.getElementById('quiz-single-card').classList.add('hidden');
+            document.getElementById('quiz-progress-wrapper').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            let certHtml = '';
+            if (score >= 10) {
+                certHtml = `
+                    <div class="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-blue-900 via-ocean-900 to-sky-900 border-2 border-amber-400/70 shadow-2xl text-center relative overflow-hidden">
+                        <div class="absolute top-3 right-3 text-amber-400/20 text-7xl"><i class="fa-solid fa-award"></i></div>
+                        <div class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">HỆ THỐNG HUE-SHIELD AI • ĐẠI HỌC HUẾ</div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">CHỨNG NHẬN KỸ NĂNG AN TOÀN SỐ</h3>
+                        <p class="text-xs text-sky-200 mt-2">Trân trọng chứng nhận sinh viên:</p>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-amber-300 my-3 underline decoration-sky-400/50 underline-offset-8">
+                            ${escapeHtml(studentName)}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 max-w-xl mx-auto leading-relaxed">
+                            Đã xuất sắc hoàn thành bài đánh giá năng lực <b>Phòng - Chống lừa đảo qua không gian mạng và Bảo vệ thông tin cá nhân</b> với điểm số <b>${score}/${total} (${percent}%)</b>.
+                        </p>
+                        <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-sky-300 max-w-md mx-auto">
+                            <span>Ngày cấp: ${today}</span>
+                            <span>Mã xác thực: HUE-${Math.floor(100000 + Math.random() * 900000)}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                certHtml = `
+                    <div class="p-5 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-center text-sm text-amber-200">
+                        Bạn đạt <b>${score}/${total} câu (${percent}%)</b>. Hãy bấm vào các ô số câu bên dưới để xem lại giải thích hoặc bấm <b>"Làm lại bài test"</b> để đạt từ <b>10/12 câu</b> nhận Chứng nhận nhé!
+                    </div>
+                `;
+            }
+
+            // Bảng xem lại nhanh 12 câu
+            const reviewDots = quizQuestions.map((_, idx) => {
+                const ok = userAnswers[idx] === quizQuestions[idx].answer;
+                return `<button onclick="jumpToQuestion(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${ok ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-rose-500/20 border-rose-400/50 text-rose-300'}">Câu ${idx + 1}: ${ok ? 'Đúng' : 'Sai'}</button>`;
+            }).join('');
+
+            resultBox.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-ocean-950/70 p-5 rounded-2xl border border-sky-400/30">
+                    <div>
+                        <div class="text-xs text-sky-300 font-semibold">HOÀN THÀNH BÀI KIỂM TRA</div>
+                        <div class="text-2xl font-extrabold text-white mt-0.5">Tổng điểm: <span class="text-emerald-400">${score} / ${total}</span> (${percent}%)</div>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs transition">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Làm lại bài test
+                    </button>
+                </div>
+                ${certHtml}
+                <div class="space-y-2">
+                    <div class="text-xs text-slate-300 font-semibold">Bấm vào từng câu để xem lại chi tiết đáp án:</div>
+                    <div class="flex flex-wrap gap-2">${reviewDots}</div>
+                </div>
+            `;
+        }
+
+        function resetQuiz() {
+            clearTimeout(autoAdvanceTimer);
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-single-card').classList.remove('hidden');
+            document.getElementById('quiz-progress-wrapper').classList.remove('hidden');
+            renderQuizStep();
+        }
+
+        /* ---------------------------------------------------------------------
+           5. CÔNG CỤ KIỂM TRA ĐỘ MẠNH MẬT KHẨU (MỤC 5 - CLIENT-SIDE)
+        ---------------------------------------------------------------------- */
+        function togglePasswordVisibility() {
+            const input = document.getElementById('pwd-input');
+            const icon = document.getElementById('pwd-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function updateCriterion(id, met) {
+            const el = document.getElementById(id);
+            const icon = el.querySelector('i');
+            if (met) {
+                el.classList.remove('text-slate-400');
+                el.classList.add('text-emerald-400', 'font-semibold');
+                icon.className = 'fa-solid fa-circle-check';
+            } else {
+                el.classList.remove('text-emerald-400', 'font-semibold');
+                el.classList.add('text-slate-400');
+                icon.className = 'fa-regular fa-circle';
+            }
+        }
+
+        function analyzePassword() {
+            const pwd = document.getElementById('pwd-input').value;
+            const bar = document.getElementById('pwd-strength-bar');
+            const label = document.getElementById('pwd-strength-label');
+            const crackTime = document.getElementById('pwd-crack-time');
+
+            if (!pwd) {
+                bar.style.width = '0%';
+                label.textContent = 'Chưa nhập mật khẩu';
+                label.className = 'text-slate-400';
+                crackTime.textContent = '--';
+                ['crit-length', 'crit-upper', 'crit-lower', 'crit-number', 'crit-special'].forEach(id => updateCriterion(id, false));
+                return;
+            }
+
+            const hasLength = pwd.length >= 8;
+            const hasUpper = /[A-Z]/.test(pwd);
+            const hasLower = /[a-z]/.test(pwd);
+            const hasNumber = /[0-9]/.test(pwd);
+            const hasSpecial = /[^A-Za-z0-9]/.test(pwd);
+
+            updateCriterion('crit-length', hasLength);
+            updateCriterion('crit-upper', hasUpper);
+            updateCriterion('crit-lower', hasLower);
+            updateCriterion('crit-number', hasNumber);
+            updateCriterion('crit-special', hasSpecial);
+
+            let pool = 0;
+            if (hasLower) pool += 26;
+            if (hasUpper) pool += 26;
+            if (hasNumber) pool += 10;
+            if (hasSpecial) pool += 32;
+
+            const combinations = Math.pow(pool || 10, pwd.length);
+            const seconds = combinations / 1e10;
+
+            let timeText = '';
+            if (seconds < 1) timeText = 'Tức thì (< 1 giây)';
+            else if (seconds < 60) timeText = `${Math.round(seconds)} giây`;
+            else if (seconds < 3600) timeText = `${Math.round(seconds / 60)} phút`;
+            else if (seconds < 86400) timeText = `${Math.round(seconds / 3600)} giờ`;
+            else if (seconds < 31536000) timeText = `${Math.round(seconds / 86400)} ngày`;
+            else if (seconds < 31536000 * 100) timeText = `${Math.round(seconds / 31536000)} năm`;
+            else timeText = 'Hàng thế kỷ (Rất an toàn)';
+
+            crackTime.textContent = timeText;
+
+            let score = 0;
+            if (hasLength) score += 20;
+            if (pwd.length >= 12) score += 20;
+            if (hasUpper) score += 15;
+            if (hasLower) score += 15;
+            if (hasNumber) score += 15;
+            if (hasSpecial) score += 15;
+
+            if (score <= 35) {
+                bar.style.width = '25%';
+                bar.className = 'h-full rounded-full transition-all duration-300 bg-rose-500';
+                label.textContent = 'Yếu (Dễ bị bẻ khóa)';
+                label.className = 'text-rose-400';
+            } else if (score <= 65) {
+                bar.style.width = '55%';
+                bar.className = 'h-full rounded-full transition-all duration-300 bg-amber-400';
+                label.textContent = 'Trung bình (Cần bổ sung ký tự)';
+                label.className = 'text-amber-300';
+            } else if (score <= 85) {
+                bar.style.width = '80%';
+                bar.className = 'h-full rounded-full transition-all duration-300 bg-sky-400';
+                label.textContent = 'Mạnh (Tốt)';
+                label.className = 'text-sky-300';
+            } else {
+                bar.style.width = '100%';
+                bar.className = 'h-full rounded-full transition-all duration-300 bg-emerald-400';
+                label.textContent = 'Rất mạnh (Chuẩn bảo mật cao)';
+                label.className = 'text-emerald-400';
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           6. DANH SÁCH HOTLINE NGÂN HÀNG & TÌM KIẾM NHANH (MỤC 7)
+        ---------------------------------------------------------------------- */
+        const banksData = [
+            { name: 'Vietcombank', phone: '1900545413', display: '1900 5454 13' },
+            { name: 'VietinBank', phone: '1900558868', display: '1900 5588 68' },
+            { name: 'BIDV', phone: '19009247', display: '1900 9247' },
+            { name: 'Agribank', phone: '1900558818', display: '1900 5588 18' },
+            { name: 'MB Bank (Quân Đội)', phone: '1900545426', display: '1900 5454 26' },
+            { name: 'Techcombank', phone: '1800588822', display: '1800 588 822' },
+            { name: 'TPBank', phone: '1900585885', display: '1900 5858 85' },
+            { name: 'ACB (Á Châu)', phone: '1900545486', display: '1900 5454 86' },
+            { name: 'VPBank', phone: '1900545415', display: '1900 5454 15' },
+            { name: 'Sacombank', phone: '1800585888', display: '1800 5858 88' },
+            { name: 'VIB', phone: '18008180', display: '1800 8180' },
+            { name: 'HDBank', phone: '19006060', display: '1900 6060' }
+        ];
+
+        function renderBanks(keyword = '') {
+            const list = document.getElementById('bank-list');
+            const filtered = banksData.filter(b => b.name.toLowerCase().includes(keyword.toLowerCase()));
+            
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">Không tìm thấy ngân hàng phù hợp.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(b => `
+                <a href="tel:${b.phone}" class="flex items-center justify-between p-2.5 rounded-xl bg-ocean-950/65 hover:bg-ocean-800 border border-white/10 transition">
+                    <span class="font-semibold text-xs text-white">${b.name}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-mono font-bold text-xs">
+                        <i class="fa-solid fa-phone mr-1"></i>${b.display}
+                    </span>
+                </a>
+            `).join('');
+        }
+
+        function filterBanks() {
+            const kw = document.getElementById('bank-search').value;
+            renderBanks(kw);
+        }
+
+        /* ---------------------------------------------------------------------
+           7. ĐIỀU HƯỚNG MOBILE & ACTIVE SCROLL SPY
+        ---------------------------------------------------------------------- */
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 130;
+                if (window.scrollY >= top) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-sky-300', 'bg-sky-400/10');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-sky-300', 'bg-sky-400/10');
+                }
+            });
+        });
+
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') closeModal();
+        });
+
+        // Khởi tạo dữ liệu ban đầu khi tải trang
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHandbook();
+            renderVideos();
+            renderQuizStep();
+            renderBanks();
+        });
+    </script>
+</body>
+</html>
